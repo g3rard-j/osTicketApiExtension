@@ -57,6 +57,9 @@ cloned the git repo into)
 
 ### Local development with Docker Compose
 
+See the [installation script README](docker/README.md) for demo credentials,
+installer behavior, environment settings, and container lifecycle commands.
+
 From the repository root, build and start an initialized instance with Docker
 and the Compose plugin installed.
 
