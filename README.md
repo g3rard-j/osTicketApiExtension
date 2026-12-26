@@ -55,6 +55,25 @@ cloned the git repo into)
     git pull
     php manage.php deploy -v /var/www/htdocs/osticket/
 
+### API extension submodule
+
+The custom API extension is maintained in the private
+[osticket-api-extension repository](https://github.com/g3rard-j/osticket-api-extension)
+and linked at `include/plugins/api_extension`. Initialize it before building
+or running this application:
+
+```sh
+git submodule update --init --recursive
+```
+
+For a fresh checkout, use
+`git clone --recurse-submodules https://github.com/g3rard-j/osTicketApiExtension.git`.
+GitHub access to the private plugin repository is required. After pulling
+application updates, run `git submodule update --init --recursive` again to
+check out the recorded plugin version. See the
+[plugin README](include/plugins/api_extension/README.md) for configuration,
+routes, and the workflow for publishing plugin updates.
+
 ### Local development with Docker Compose
 
 See the [installation script README](docker/README.md) for demo credentials,

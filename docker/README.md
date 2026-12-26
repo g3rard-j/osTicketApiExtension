@@ -4,6 +4,15 @@ The development environment runs PHP 8.4 with Apache and MySQL 8.0. Docker
 and the Docker Compose plugin are required. Run the commands below from the
 repository root.
 
+Initialize the API extension submodule before building the application:
+
+```sh
+git submodule update --init --recursive
+```
+
+This requires access to the private
+[plugin repository](https://github.com/g3rard-j/osticket-api-extension).
+
 For automatic installation on port 8081, run
 
 ```sh

@@ -1,0 +1,4 @@
+[submodule "include/plugins/api_extension"]
+	path = include/plugins/api_extension
+	url = https://github.com/g3rard-j/osticket-api-extension.git
+	branch = main
