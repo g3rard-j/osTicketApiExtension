@@ -55,6 +55,43 @@ cloned the git repo into)
     git pull
     php manage.php deploy -v /var/www/htdocs/osticket/
 
+### Local development with Docker Compose
+
+From the repository root, build and start an initialized instance with Docker
+and the Compose plugin installed.
+
+```sh
+AUTO_INSTALL=1 docker compose up --build --wait
+```
+
+Open the [customer portal](http://localhost:8080/) or the
+[staff panel](http://localhost:8080/scp/). The automatic installer creates these
+accounts on a fresh instance. Each uses the development password `OsTicketDemo123!`.
+
+| Role | Sign-in | Page |
+| --- | --- | --- |
+| Administrator | `demo-admin` | `/scp/` |
+| Support agent | `demo-agent` | `/scp/` |
+| Customer | `demo-customer@example.test` | `/login.php` |
+
+The app is published on loopback and MySQL stays inside the Compose network.
+Set `OSTICKET_PORT` before the first install to use a different local port. For
+parallel instances, use a different port and a distinct Compose project name
+with `docker compose -p <name>`.
+
+For a fresh manual installation, leave `AUTO_INSTALL` unset or set it to `0`
+and run `docker compose up --build --wait`. Open the
+[browser installer](http://localhost:8080/setup/) and enter
+`http://localhost:8080/` as the helpdesk URL, `db:3306` as the MySQL host,
+`osticket` for both the database and username, and `osticket-dev` as the database
+password. Choose your own administrator credentials. After the wizard finishes,
+`docker compose restart app` makes the configuration read-only to Apache.
+
+Named volumes preserve the installation across container replacements. Run
+`docker compose up --build --wait` again after editing source files. To start
+over, `docker compose down --volumes` deletes the project's database and
+installation configuration, including any tickets and users you created.
+
 Upgrading
 ---------
 osTicket supports upgrading from 1.6-rc1 and later versions. As with any

@@ -1,0 +1,11 @@
+.git
+.agents
+.aws
+.codex
+.env
+.env.*
+include/ost-config.php
+include/settings.php
+ostconfig.php
+include/mpdf/ttfontdata
+stage
